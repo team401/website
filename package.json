@@ -25,7 +25,7 @@
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^16.4.6",
     "@vinext/cloudflare": "^1.5.0",
-    "next": "16.4.6",
+    "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-medium-image-zoom": "^5.1.8",
@@ -42,10 +42,14 @@
     "@vitejs/plugin-rsc": "^0.5.39",
     "cf": "^1.0.0-rc.6",
     "eslint": "^10.16.0",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.1",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "vite": "^8.3.0"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "fflate": "0.7.5",
+    "ws": "8.23.1"
+  }
 }

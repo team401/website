@@ -794,6 +794,19 @@ const imageMetadata = {
       600
     ]
   },
+  "/img/sponsors/rmfg.png": {
+    "width": 1337,
+    "height": 467,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1337
+    ]
+  },
   "/img/sponsors/schoolOfEd.png": {
     "width": 600,
     "height": 287,

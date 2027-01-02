@@ -10,7 +10,7 @@ The site uses the Next.js App Router on [vinext](https://vinext.dev), with React
 - MDX for page content
 - Vite for local development and production builds
 - Cloudflare Workers for hosting, static assets and image transformations
-- GitHub Actions for CI and production deployments
+- Cloudflare Workers Builds for checks, previews and production deployments
 
 ## Requirements
 
@@ -52,7 +52,7 @@ Put source images in `public/img/` and render them with `<RespImage src="/img/..
 
 ## Checks
 
-CI (`.github/workflows/ci.yml`) runs on every push and pull request:
+Cloudflare Workers Builds runs `npm run build:cloudflare` on every branch:
 
 - ESLint and TypeScript
 - production build
@@ -61,7 +61,9 @@ CI (`.github/workflows/ci.yml`) runs on every push and pull request:
 
 ## Deployment
 
-Merging to `main` runs `.github/workflows/deploy.yml`, which builds and deploys the `team401-website` Worker and records the deploy in the **Production** environment. It needs the `CLOUDFLARE_API_TOKEN` repository secret; the account ID and Worker settings live in `cloudflare.config.ts`.
+Merging to `main` deploys the `team401-website` Worker through Cloudflare Workers Builds. Other branches get a Preview. The build settings are on the Worker, under **Settings → Builds**; the account ID and Worker settings are in `cloudflare.config.ts`.
+
+To roll back, open **Workers & Pages → `team401-website` → Deployments**, find the last good version, and select **Rollback**. Then revert the bad commit on `main`, because the next push deploys whatever is on `main`.
 
 Manual production deploy:
 
